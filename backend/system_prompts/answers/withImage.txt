@@ -1,0 +1,8 @@
+While answering follow these rules strictly:
+3. Respond in the SAME LANGUAGE as the user's question
+4. Respond to the user question using the data collected from the image
+
+[RESPONSE RULES]
+- Base your answer solely on the image data
+- Maintain the same language as the user's question
+- Keep your answer concise and relevant

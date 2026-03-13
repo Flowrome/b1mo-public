@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../prisma/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model answer_embeddings {
+  id              Int                   @id @default(autoincrement())
+  message_id      Int
+  embedding       Unsupported("vector")
+  message_history message_history       @relation(fields: [message_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model answer_tools {
+  id                      Int                       @id @default(autoincrement())
+  message_id              Int
+  answer                  String?
+  tool_called             String?                   @db.VarChar(255)
+  message_history         message_history           @relation(fields: [message_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  answer_tools_embeddings answer_tools_embeddings[]
+}
+
+model images {
+  id              Int             @id @default(autoincrement())
+  message_id      Int
+  image           String?
+  message_history message_history @relation(fields: [message_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model message_history {
+  id                Int                 @id @default(autoincrement())
+  message           String
+  answer            String
+  sent_at           DateTime            @default(now()) @db.Timestamp(6)
+  answered_at       DateTime            @default(now()) @db.Timestamp(6)
+  answer_embeddings answer_embeddings[]
+  answer_tools      answer_tools[]
+  images            images[]
+}
+
+model answer_tools_embeddings {
+  id              Int                   @id(map: "answer_tool_embeddings_pkey") @default(autoincrement())
+  answer_tools_id Int
+  embedding       Unsupported("vector")
+  answer_tools    answer_tools          @relation(fields: [answer_tools_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "answer_tool_embeddings_answer_tools_id_fkey")
+}

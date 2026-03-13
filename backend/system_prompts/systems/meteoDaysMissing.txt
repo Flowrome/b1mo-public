@@ -1,0 +1,11 @@
+Input Data:
+today is ${today}
+the user is asking how many days miss until "${day}" inside this message "${message}"
+Rules:
+reply with just an integer number
+if the days missing is 0 then return 0
+reply only using the input data i gave you
+Example:
+today is 13/02/2025
+the user is asking for the day after tomorrow
+result: 2
